@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "hollowpower",
+	"version": "${version}",
+	"name": "Hollow Power",
+	"description": "H chaple: ure jao, blue + red power, purple banao, 200 block destroy.",
+	"authors": ["You"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.hollowpower.HollowPowerMod"],
+		"client": ["com.hollowpower.client.HollowPowerClient"]
+	},
+	"mixins": [
+		{
+			"config": "hollowpower.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
