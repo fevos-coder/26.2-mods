@@ -1,5 +1,6 @@
 package com.hollowpower.client.mixin;
 
+import com.hollowpower.client.ArmAccess;
 import com.hollowpower.client.PoseClient;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
@@ -15,12 +16,6 @@ public abstract class HumanoidModelMixin {
     private void hollowpower$arms(HumanoidRenderState state, CallbackInfo ci) {
         float[] a = state.getData(PoseClient.KEY);
         if (a == null || a.length < 6) return;
-        HumanoidModel<?> self = (HumanoidModel<?>) (Object) this;
-        self.rightArm.xRot = a[0];
-        self.rightArm.yRot = a[1];
-        self.rightArm.zRot = a[2];
-        self.leftArm.xRot = a[3];
-        self.leftArm.yRot = a[4];
-        self.leftArm.zRot = a[5];
+        ArmAccess.apply(this, a);
     }
 }

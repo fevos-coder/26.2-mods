@@ -4,7 +4,7 @@ import com.hollowpower.StatePayload;
 import com.hollowpower.V3;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.ClientInput;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Marker;
 import net.minecraft.world.entity.player.Input;
 
@@ -61,7 +61,7 @@ public final class CinematicCamera {
         active = true;
         pos = null;
         look = null;
-        cam = new Marker(EntityType.MARKER, mc.level);
+        cam = new Marker(EntityTypes.MARKER, mc.level);
         savedInput = mc.player.input;
         mc.player.input = dummyInput();                           // WASD / jump lock
         mc.setCameraEntity(cam);
@@ -183,17 +183,12 @@ public final class CinematicCamera {
         }
         lastYaw = yaw;
 
-        if (first) {
+        if (first) {                                              // prothom bar: old position = notun position
             cam.setPos(p.x, p.y, p.z);
             cam.setYRot(yaw);
             cam.setXRot(pitch);
         }
-        // smooth frame interpolation er jonno agher position "old" e rakhi
-        cam.xo = cam.getX();
-        cam.yo = cam.getY();
-        cam.zo = cam.getZ();
-        cam.yRotO = cam.getYRot();
-        cam.xRotO = cam.getXRot();
+        cam.setOldPosAndRot();                                    // smooth frame interpolation er jonno
         cam.setPos(p.x, p.y, p.z);
         cam.setYRot(yaw);
         cam.setXRot(pitch);
