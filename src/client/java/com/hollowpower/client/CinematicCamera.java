@@ -153,8 +153,8 @@ public final class CinematicCamera {
         switch (phase) {
             case 0 -> {                                           // LIFT: niche theke low-angle
                 u = Math.min(1.0, phaseTick / 30.0);
-                double ang = lerp(u, 1.1, 0.2);
-                double dist = lerp(u, 8.0, 7.0);
+                double ang = lerp(u, 0.7, 0.1);
+                double dist = lerp(u, 8.5, 7.5);
                 camT = body.add(h.scale(Math.cos(ang) * dist)).add(side.scale(Math.sin(ang) * dist))
                         .add(0, lerp(u, -1.4, -0.2), 0);
                 lookT = body.add(0, 0.3, 0);

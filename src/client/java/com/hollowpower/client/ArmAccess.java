@@ -10,7 +10,7 @@ import java.lang.reflect.Field;
  * build fail na kore (shudhu pose dekhabe na).
  */
 public final class ArmAccess {
-    private static Field right, left;
+    private static Field right, left, head;
     private static boolean tried;
 
     private ArmAccess() {}
@@ -26,9 +26,15 @@ public final class ArmAccess {
             right = null;
             left = null;
         }
+        try {
+            head = HumanoidModel.class.getDeclaredField("head");
+            head.setAccessible(true);
+        } catch (Throwable t) {
+            head = null;
+        }
     }
 
-    /** a = { R xRot, R yRot, R zRot, L xRot, L yRot, L zRot } */
+    /** a = { R xRot, R yRot, R zRot, L xRot, L yRot, L zRot, head xRot delta } */
     public static void apply(Object model, float[] a) {
         if (!tried) init();
         if (right == null || left == null) return;
@@ -42,6 +48,10 @@ public final class ArmAccess {
             l.xRot = a[3];
             l.yRot = a[4];
             l.zRot = a[5];
+            if (head != null && a.length > 6) {
+                ModelPart hd = (ModelPart) head.get(model);
+                if (hd != null) hd.xRot += a[6];
+            }
         } catch (Throwable ignored) {
         }
     }

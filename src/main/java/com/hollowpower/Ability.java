@@ -92,11 +92,12 @@ final class Ability {
     // ------------------------------------------------------------------ 0 LIFT
     private void lift(ServerPlayer p) {
         int t = phaseTick++;
-        setPose(1);
+        setPose(4);                                            // dui hat dui pase khola (Gojo pose)
         hold(p, t < 22 ? 0.12 : 0.0);                          // haoa te uthe jay, tarpor hover
         V3 body = body(p);
         if (t < 22) Fx.spawn(world, "poof", p.getX(), p.getY() + 0.1, p.getZ(), 6, 0.9, 0.05, 0.9, 0.05);
         Fx.spawn(world, "end_rod", body, 3, 0.9, 0.02);
+        Fx.spawn(world, "electric_spark", body, 3, 1.1, 0.3);
         if (t % 10 == 0) Fx.sound(world, body, "block.beacon.ambient", 3f, 0.6f + t * 0.01f);
         if (t >= HollowConfig.LIFT_TICKS) next(BLUE);
     }

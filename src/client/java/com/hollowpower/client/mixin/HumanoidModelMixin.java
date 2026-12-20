@@ -15,7 +15,7 @@ public abstract class HumanoidModelMixin {
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"), require = 0)
     private void hollowpower$arms(HumanoidRenderState state, CallbackInfo ci) {
         float[] a = state.getData(PoseClient.KEY);
-        if (a == null || a.length < 6) return;
+        if (a == null || a.length < 7) return;
         ArmAccess.apply(this, a);
     }
 }
