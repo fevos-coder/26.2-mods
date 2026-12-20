@@ -5,7 +5,7 @@ public final class HollowConfig {
     private HollowConfig() {}
 
     /** Destroy radius (block). 511 er beshi dio na. Komale (jemon 100) onek fast hobe. */
-    public static final int RADIUS = 200;
+    public static final int RADIUS = 50;
 
     public static final int LIFT_TICKS = 30;     // haoa te uthe jawa
     public static final int BLUE_TICKS = 30;     // bam pase BLUE power ashe
